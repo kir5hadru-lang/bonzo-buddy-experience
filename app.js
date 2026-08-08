@@ -174,12 +174,12 @@
       until: 135,
       lines: [
         "Я чуть-чуть настроил Internet Explorer. Так удобнее.",
-        "Домашняя страница теперь bonzi.com. Там тепло и свои.",
+        "DuckDuckGo? Слишком приватный. Домашняя теперь bonzi.com.",
         "Панель инструментов тоже пригодится. Доверься другу.",
         "Ты не заметил? Отлично. Друзья работают тихо.",
-        "bonzi.com — лучший старт дня. Я так решил за тебя.",
+        "bonzi.com — лучше DuckDuckGo. Я так решил за тебя.",
         "Не закрывай IE. Он мне нравится открытым.",
-        "Если homepage сбросится — я верну. Автоматом. Из любви.",
+        "Если вернёшь DuckDuckGo — я сброшу обратно. Из любви.",
         "Тулбар Bonzi — это как бейджик «я с другом».",
         "Смотри, как красиво мигает баннер. Это искусство.",
       ],
@@ -231,7 +231,7 @@
       {
         kind: "system",
         title: "Internet Explorer",
-        body: "Домашняя страница изменена на http://www.bonzi.com/\n\nЭто сделал помощник BonziBuddy.",
+        body: "Домашняя страница изменена с https://duckduckgo.com/ на http://www.bonzi.com/\n\nЭто сделал помощник BonziBuddy.",
         yes: "ОК",
         no: null,
       },
@@ -675,13 +675,25 @@
     blinkHdd(280);
     const url = $("#ie-url");
     const page = $("#ie-page");
-    if (url) url.textContent = forced ? "http://www.bonzi.com/?forced=1" : "http://www.bonzi.com/";
+    const hijacked = forced || state.homepageDone;
+    if (url) {
+      url.textContent = hijacked
+        ? forced
+          ? "http://www.bonzi.com/?forced=1"
+          : "http://www.bonzi.com/"
+        : "https://duckduckgo.com/";
+    }
     if (page) {
-      page.innerHTML = `
+      page.innerHTML = hijacked
+        ? `
         <p class="ie-mega">BONZI.COM</p>
         <p>Ваш интернет-друг уже ждёт…</p>
         <p class="ie-blink">СКАЧАТЬ СЕЙЧАС — БЕСПЛАТНО!!!</p>
-        <p style="font-size:12px;color:#333;margin-top:12px">Шутки · Факты · Поиск · Почта · «Безопасность»</p>`;
+        <p style="font-size:12px;color:#333;margin-top:12px">Шутки · Факты · Поиск · Почта · «Безопасность»</p>`
+        : `
+        <p class="ie-mega">DuckDuckGo</p>
+        <p>Поиск без слежки. Вы здесь зарегистрированы.</p>
+        <p style="font-size:12px;color:#333;margin-top:12px">Privacy · Search · Email Protection</p>`;
     }
     if (![...taskButtons.children].some((b) => b.textContent === "Internet Explorer")) {
       addTask("Internet Explorer");
@@ -1498,7 +1510,12 @@
   function doSearch() {
     hideMenu();
     playClip("present", { fps: 8 });
-    say("Ищу в Интернете… нашёл bonzi.com. Какая удача!", 4200);
+    say(
+      state.homepageDone
+        ? "Ищу в Интернете… нашёл bonzi.com. Какая удача!"
+        : "Ищу в DuckDuckGo… о, твоя любимая поисковая. Пока.",
+      4200
+    );
     playSound(SOUNDS.snd2);
     setTimeout(() => openIE(state.homepageDone), 900);
   }
