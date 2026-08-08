@@ -1,0 +1,18 @@
+{
+  "name": "bonzi-desktop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "npx --yes serve -p 4173 ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "98.css": "^0.1.21",
+    "pngjs": "^7.0.0"
+  }
+}

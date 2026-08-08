@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# сырые/лишние ассеты (для игры не нужны)
+assets/bonzi/_all/
+assets/bonzi/_raw/
+assets/bonzi/*.json
+assets/bonzi/*.png
+
+# локальные служебные
+scripts/
+*.zip
+.vscode/
+.idea/

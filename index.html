@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bonzo Buddy Experience — 1999</title>
+    <link rel="stylesheet" href="vendor/98.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="room" aria-hidden="true"></div>
+
+    <header class="site-brand">
+      <img src="assets/brand/logo.png" alt="Bonzo Buddy Experience" width="720" height="200" />
+    </header>
+
+    <div id="app">
+      <div class="desk-row">
+        <!-- CRT: один корпус, экраны переключаются внутри -->
+        <div class="crt-shell" id="main-crt">
+          <div class="crt-bezel">
+            <div class="crt-glass">
+              <!-- PLAY: выключенный монитор -->
+              <section id="screen-play" class="screen crt-screen play-screen active" aria-label="Выключен">
+                <div class="crt-fx" aria-hidden="true">
+                  <div class="scanlines"></div>
+                  <div class="phosphor dim"></div>
+                  <div class="vignette"></div>
+                </div>
+                <div class="boot-idle">
+                  <p class="boot-prompt">Compaq Deskpro EN</p>
+                  <p class="boot-hint">включи питание на корпусе →</p>
+                </div>
+              </section>
+
+              <!-- DISCLAIMER -->
+              <section id="screen-disclaimer" class="screen crt-screen disclaimer-screen" aria-label="Дисклеймер" hidden>
+                <div class="crt-fx" aria-hidden="true">
+                  <div class="scanlines"></div>
+                  <div class="phosphor"></div>
+                  <div class="vignette"></div>
+                </div>
+                <div class="window disclaimer-win">
+                  <div class="title-bar">
+                    <div class="title-bar-text">Системное предупреждение</div>
+                  </div>
+                  <div class="window-body disclaimer-body">
+                    <div class="dead-row">
+                      <span class="warn-icon" aria-hidden="true"></span>
+                      <div>
+                        <p class="disclaimer-lead">Это симуляция внутри браузера.</p>
+                        <p>
+                          Здесь собрана «солянка» из трёх персонажей интернет-фольклора:
+                          классического adware <b>BonziBuddy</b> (конец 90-х), а также шуточных
+                          деструктивных пародий <b>Bonzify</b> и <b>BonziKill</b> (мемные «вирусные
+                          ассистенты» в духе Windows Destruction). Настоящие exe сюда не входят —
+                          только театральная реконструкция в окне браузера.
+                        </p>
+                        <p>
+                          На ваш компьютер ничего не устанавливается и ничего не ломается.
+                        </p>
+                        <p class="disclaimer-note">
+                          Настоящие BonziBuddy, Bonzify и BonziKill здесь не нужны — всё уже внутри этой
+                          страницы.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="disclaimer-actions field-row">
+                      <button type="button" id="btn-accept" class="default">Продолжить</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- BOOT -->
+              <section id="screen-boot" class="screen crt-screen boot-screen" aria-label="Загрузка" hidden>
+                <div class="crt-fx" aria-hidden="true">
+                  <div class="scanlines"></div>
+                  <div class="phosphor"></div>
+                  <div class="vignette"></div>
+                </div>
+                <pre id="boot-log" class="boot-log"></pre>
+              </section>
+
+              <!-- DESKTOP -->
+              <section id="screen-desktop" class="screen crt-screen desktop-wrap" aria-label="Рабочий стол" hidden>
+                <div class="crt-fx" aria-hidden="true">
+                  <div class="scanlines"></div>
+                  <div class="phosphor"></div>
+                  <div class="vignette"></div>
+                  <div class="glass-shine"></div>
+                  <div class="rgb-fringe"></div>
+                </div>
+
+                <div id="desktop" class="desktop">
+                  <div class="desktop-icons" id="desktop-icons"></div>
+
+                  <div id="ie-window" class="window ie-window" hidden>
+                    <div class="title-bar">
+                      <div class="title-bar-text">Microsoft Internet Explorer</div>
+                      <div class="title-bar-controls">
+                        <button type="button" aria-label="Minimize"></button>
+                        <button type="button" aria-label="Maximize"></button>
+                        <button type="button" aria-label="Close" id="ie-close"></button>
+                      </div>
+                    </div>
+                    <div class="ie-toolbar">
+                      <span>Адрес</span>
+                      <div class="ie-url" id="ie-url">http://www.bonzi.com/</div>
+                    </div>
+                    <div class="ie-page" id="ie-page">
+                      <p class="ie-mega">BONZI.COM</p>
+                      <p>Ваш интернет-друг уже ждёт…</p>
+                      <p class="ie-blink">СКАЧАТЬ СЕЙЧАС — БЕСПЛАТНО!!!</p>
+                    </div>
+                  </div>
+
+                  <div id="bonzi-layer" class="bonzi-layer" hidden>
+                    <div id="speech" class="speech" hidden></div>
+                    <img
+                      id="bonzi-sprite"
+                      class="bonzi-sprite"
+                      alt="BonziBuddy"
+                      src="assets/bonzi/keyed/0001.png"
+                      width="200"
+                      height="160"
+                      draggable="false"
+                    />
+                  </div>
+
+                  <div id="bonzi-menu" class="window bonzi-menu" hidden>
+                    <div class="title-bar">
+                      <div class="title-bar-text">BonziBuddy</div>
+                      <div class="title-bar-controls">
+                        <button type="button" aria-label="Close" id="menu-close"></button>
+                      </div>
+                    </div>
+                    <div class="window-body bonzi-menu-body">
+                      <p class="menu-hint">Чем помочь, друг?</p>
+                      <div class="menu-grid">
+                        <button type="button" data-act="joke">Шутка</button>
+                        <button type="button" data-act="fact">Факт</button>
+                        <button type="button" data-act="song">Песня</button>
+                        <button type="button" data-act="search">Поиск</button>
+                        <button type="button" data-act="mail">Почта</button>
+                        <button type="button" data-act="calendar">Календарь</button>
+                        <button type="button" data-act="download">Загрузки</button>
+                        <button type="button" data-act="swing">Лиана!</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="popup-layer" class="popup-layer"></div>
+                  <div id="glitch-overlay" class="glitch-overlay" hidden aria-hidden="true"></div>
+                  <div id="cmd-window" class="window cmd-window" hidden>
+                    <div class="title-bar">
+                      <div class="title-bar-text">MS-DOS Prompt</div>
+                    </div>
+                    <pre id="cmd-body" class="cmd-body"></pre>
+                  </div>
+                  <div id="bsod" class="bsod" hidden>
+                    <div class="bsod-inner">
+                      <p class="bsod-face">:(</p>
+                      <p>
+                        Обнаружена проблема, и Windows была завершена, чтобы предотвратить повреждение
+                        компьютера.
+                      </p>
+                      <p class="bsod-code">BONZI_WAS_HERE / DESTRUCTION_OF_DEATH</p>
+                      <p>*** STOP: 0x0000000B (0xBON21, 0xDEAD, 0xF00D, 0x1999)</p>
+                      <p>BonziBuddy / Bonzify / BonziKill — симуляция окончена.</p>
+                      <p>
+                        *** Bonzi was here<br />
+                        *** Программы стали рабами<br />
+                        *** Хорошего дня :)
+                      </p>
+                      <p class="bsod-press" id="bsod-press">Обновите страницу (F5), чтобы начать заново</p>
+                    </div>
+                  </div>
+
+                  <div class="taskbar">
+                    <button type="button" class="start-btn" id="btn-start" aria-label="Пуск">
+                      <span class="start-flag" aria-hidden="true"></span>
+                      Пуск
+                    </button>
+                    <div class="taskbar-divider"></div>
+                    <div class="task-buttons" id="task-buttons"></div>
+                    <div class="tray">
+                      <button type="button" id="btn-mute" class="mute-btn" title="Звук">Звук</button>
+                      <span class="tray-icons" aria-hidden="true"></span>
+                      <span id="clock">12:00</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="crt-chin">
+              <span class="crt-logo">COMPAQ</span>
+              <span class="crt-power" id="monitor-led" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Старый системный блок -->
+        <aside class="pc-tower" id="pc-tower" aria-label="Системный блок">
+          <div class="pc-face">
+            <div class="pc-badge">COMPAQ</div>
+            <div class="pc-bay">
+              <div class="pc-drive cd">
+                <span class="pc-slot"></span>
+                <span class="pc-eject"></span>
+              </div>
+              <div class="pc-drive floppy">
+                <span class="pc-slot thin"></span>
+              </div>
+            </div>
+            <div class="pc-vents" aria-hidden="true"></div>
+            <div class="pc-front-ports" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="pc-power-row">
+              <button type="button" id="btn-play" class="pc-power-btn" aria-label="Включить компьютер">
+                <span class="pc-power-glyph" aria-hidden="true"></span>
+              </button>
+              <div class="pc-leds">
+                <span class="pc-led power" id="power-led" title="Power"></span>
+                <span class="pc-led hdd" id="hdd-led" title="HDD"></span>
+              </div>
+            </div>
+            <p class="pc-hint" id="pc-hint">POWER</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <audio id="sfx" preload="auto"></audio>
+    <script src="app.js"></script>
+  </body>
+</html>
